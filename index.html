@@ -825,16 +825,22 @@ document.getElementById('hxWa')?.addEventListener('click',function(e){e.preventD
 </script>
 <style>#hxWa{z-index:998!important;pointer-events:auto!important}</style>
 
+
+
 <script>
-/* suara klik */
-(function(){let ctx;const beep=(f,d=.07,g=.05)=>{try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
-const o=ctx.createOscillator(),v=ctx.createGain();o.type='sine';o.frequency.value=f;
-v.gain.setValueAtTime(g,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);
-o.connect(v).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}catch(_){}};
+/* suara klik elegan */
+(function(){let ctx;const tone=(f,t0,d,g)=>{const o=ctx.createOscillator(),v=ctx.createGain();
+o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,ctx.currentTime+t0);
+v.gain.linearRampToValueAtTime(g,ctx.currentTime+t0+.012);
+v.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t0+d);
+o.connect(v).connect(ctx.destination);o.start(ctx.currentTime+t0);o.stop(ctx.currentTime+t0+d);};
+const chime=notes=>{try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+if(ctx.state==='suspended')ctx.resume();
+notes.forEach((f,i)=>{tone(f,i*.07,.45,.16);tone(f*2,i*.07,.3,.05);});}catch(_){}};
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
-if(b.dataset?.sendOrder){beep(880,.09);setTimeout(()=>beep(1320,.12),90);}
-else if(b.dataset?.checkout||b.dataset?.detail)beep(660);
-else if(b.closest('.nav'))beep(520);
-else beep(440,.05,.035);},true);})();
+if(b.dataset?.sendOrder)chime([880,1174.66,1567.98]);
+else if(b.dataset?.checkout||b.dataset?.detail)chime([783.99,1046.5]);
+else if(b.closest('.nav'))chime([659.25,987.77]);
+else chime([587.33]);},true);})();
 </script>
 </body></html>
