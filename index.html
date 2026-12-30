@@ -398,6 +398,13 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 .hx-music.playing .hx-music-bars i:nth-child(4){animation-delay:.45s}
 @keyframes hxEq{from{height:3px}to{height:10px}}
 </style>
+
+<style>
+.hx-music{display:none!important}
+#navMusic{flex:0 0 54px!important}
+#navMusic .disc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:-14px auto 0;background:linear-gradient(145deg,#315f9f,#234b85);color:#fff;font-size:17px;box-shadow:0 8px 20px rgba(35,75,133,.45);border:2px solid rgba(255,255,255,.9)}
+#navMusic.playing .disc{animation:hxSpin 4s linear infinite}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo" style="background:none;box-shadow:none;overflow:hidden;padding:0"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Logo Holic Xiterz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:13px"></span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">◐</button></div></div></header>
@@ -436,7 +443,7 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 </section>
 <footer><div><div class="foot-brand">HOLIC <span>XITERZ</span></div><div>Digital store untuk pemain Free Fire.</div></div><div>© 2026 Holic Xiterz<br>All rights reserved.</div></footer>
 </main>
-<div class="bottom"><nav class="nav" aria-label="Navigasi utama"><button class="active" data-target="home"><span>⌂</span>Beranda</button><button data-target="catalog"><span>▦</span>Katalog</button><button data-target="search"><span>⌕</span>Cari</button><button id="navSaved"><span>♡</span>Tersimpan</button></nav></div>
+<div class="bottom"><nav class="nav" aria-label="Navigasi utama"><button class="active" data-target="home"><span>⌂</span>Beranda</button><button data-target="catalog"><span>▦</span>Katalog</button><button id="navMusic" aria-label="Putar musik"><span class="disc">▶</span>Musik</button><button data-target="search"><span>⌕</span>Cari</button><button id="navSaved"><span>♡</span>Tersimpan</button></nav></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sheet"><div class="sheet-top"><span class="eyebrow">DETAIL PRODUK</span><button class="close" id="close" aria-label="Tutup">×</button></div><div id="modalContent"></div></div></div>
 <script>
 const items=[
@@ -783,5 +790,13 @@ w.addEventListener('pointerdown',()=>{dragged=true;w.classList.remove('centered'
 const check=()=>{if(dragged)return;const r=cat.getBoundingClientRect();
  w.classList.toggle('centered',r.top<innerHeight*0.6&&r.bottom>innerHeight*0.4)};
 addEventListener('scroll',check,{passive:true});check();})();
+</script>
+
+<script>
+(function(){const b=document.getElementById('navMusic'),a=document.getElementById('hxMusicAudio');
+if(!b||!a)return;const d=b.querySelector('.disc');
+const sync=()=>{b.classList.toggle('playing',!a.paused);d.textContent=a.paused?'▶':'❚❚'};
+b.addEventListener('click',e=>{e.stopPropagation();a.paused?a.play().catch(()=>{}):a.pause()});
+a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();})();
 </script>
 </body></html>
