@@ -412,6 +412,17 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 #navMusic{flex:none!important}
 #navMusic .disc{width:38px;height:38px;margin:-16px auto 0;font-size:15px}
 </style>
+
+<style>
+/* bottom nav semula + musik elegan */
+.nav{grid-template-columns:repeat(4,1fr)!important}
+#navMusic{display:none!important}
+.hx-music{display:flex!important;left:50%!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:auto!important;max-width:86vw;padding:6px 14px 6px 6px!important;border-radius:999px!important}
+.hx-music:active{transform:translateX(-50%) scale(.97)!important}
+.hx-music-avatar{width:34px!important;height:34px!important;flex:0 0 34px}
+.hx-music-play{width:32px!important;height:32px!important;flex:0 0 32px;font-size:12px}
+.hx-music-title{max-width:150px}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo" style="background:none;box-shadow:none;overflow:hidden;padding:0"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Logo Holic Xiterz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:13px"></span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">◐</button></div></div></header>
