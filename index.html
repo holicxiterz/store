@@ -405,6 +405,13 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 #navMusic .disc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:-14px auto 0;background:linear-gradient(145deg,#315f9f,#234b85);color:#fff;font-size:17px;box-shadow:0 8px 20px rgba(35,75,133,.45);border:2px solid rgba(255,255,255,.9)}
 #navMusic.playing .disc{animation:hxSpin 4s linear infinite}
 </style>
+
+<style>
+.nav{grid-template-columns:repeat(5,1fr)!important}
+.nav button{font-size:9.5px!important;min-width:0;padding:4px 0!important}
+#navMusic{flex:none!important}
+#navMusic .disc{width:38px;height:38px;margin:-16px auto 0;font-size:15px}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo" style="background:none;box-shadow:none;overflow:hidden;padding:0"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Logo Holic Xiterz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:13px"></span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">◐</button></div></div></header>
