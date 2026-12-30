@@ -438,7 +438,7 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 </style>
 <script>
 (function(){const w=document.getElementById('hxMusic');if(!w)return;
-w.addEventListener('pointerdown',e=>{if(!e.target.closest('#hxMusicToggle'))e.stopImmediatePropagation()},true);})();
+})();
 </script>
 </head>
 <body>
@@ -833,5 +833,21 @@ if(!b||!a)return;const d=b.querySelector('.disc');
 const sync=()=>{b.classList.toggle('playing',!a.paused);d.textContent=a.paused?'▶':'❚❚'};
 b.addEventListener('click',e=>{e.stopPropagation();a.paused?a.play().catch(()=>{}):a.pause()});
 a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();})();
+</script>
+
+<script>
+/* drag musik rapi */
+(function(){const w=document.getElementById('hxMusic');if(!w)return;
+let sx,sy,ox,oy,drag=false;
+w.addEventListener('pointerdown',e=>{if(e.target.closest('#hxMusicToggle'))return;
+ const r=w.getBoundingClientRect();drag=true;sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
+ w.style.setProperty('left',ox+'px','important');w.style.setProperty('top',oy+'px','important');
+ w.style.setProperty('bottom','auto','important');w.style.setProperty('transform','none','important');
+ w.setPointerCapture(e.pointerId);});
+w.addEventListener('pointermove',e=>{if(!drag)return;
+ const x=Math.min(Math.max(4,ox+e.clientX-sx),innerWidth-w.offsetWidth-4);
+ const y=Math.min(Math.max(4,oy+e.clientY-sy),innerHeight-w.offsetHeight-4);
+ w.style.setProperty('left',x+'px','important');w.style.setProperty('top',y+'px','important');});
+['pointerup','pointercancel'].forEach(ev=>w.addEventListener(ev,()=>drag=false));})();
 </script>
 </body></html>
