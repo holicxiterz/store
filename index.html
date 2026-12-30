@@ -359,6 +359,15 @@ html{-webkit-overflow-scrolling:touch;overscroll-behavior-y:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+/* performance pass 4: extra smooth, same look */
+header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdrop-filter:blur(7px) saturate(155%)!important}
+.hx-music{box-shadow:0 10px 28px rgba(0,0,0,.24)!important}
+.product{box-shadow:0 4px 14px rgba(0,0,0,.06)!important}
+.nav button,.cat,.filter,.copyorder,.detail-btn{-webkit-tap-highlight-color:transparent}
+</style>
+<link rel="preconnect" href="https://formsubmit.co">
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo" style="background:none;box-shadow:none;overflow:hidden;padding:0"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Logo Holic Xiterz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:13px"></span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">◐</button></div></div></header>
@@ -433,7 +442,7 @@ function openCheckout(id){
  <div class="paybox order-summary"><small>Ringkasan pesanan</small><b>${x.name}</b><b class="checkout-total">${rupiah(amount)}</b><small>Bayar dengan nominal sesuai pesanan.</small></div>
  <div class="checkout">
  <p class="pay-instruction"><b>1. Scan QRIS untuk membayar</b><br><small>Scan melalui aplikasi pembayaran QRIS. Periksa nama merchant dan nominal sebelum menyelesaikan pembayaran.</small></p>
- <img class="payqr" src="${qrisImage}" alt="QRIS merchant RAFLY STORE">
+ <img decoding="async" class="payqr" src="${qrisImage}" alt="QRIS merchant RAFLY STORE">
  <div class="paybox merchant-warning"><b>Nama merchant: RAFLY STORE, Minuman</b><small>QRIS ini atas nama RAFLY STORE, Minuman. Pastikan dulu merchant tersebut benar. Jika sudah benar, lalu bayar. Jangan bayar jika nama merchant tidak sesuai.</small></div>
  <div class="paybox amount-box"><small>Nominal yang harus dibayar</small><b>${rupiah(amount)}</b><button type="button" class="copyamount" data-copy-amount="${amount}">Salin nominal</button></div>
  <p class="pay-instruction"><b>2. Isi data pesanan</b></p>
