@@ -387,6 +387,23 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 <div class="products" id="products"></div>
 </section>
 <section id="info" class="note"><div class="note-icon">✦</div><div><b>Info sebelum membeli</b><p>Pastikan kamu sudah membaca deskripsi dan memahami produk sebelum melakukan pembelian. Dengan menyelesaikan transaksi, kamu dianggap telah menyetujui pembelian. Karena produk berupa file digital, pesanan yang sudah dibeli tidak dapat dibatalkan atau di-refund (pengembalian dana). Mohon periksa kembali pilihan produk sebelum membayar.</p></div></section>
+
+<section id="faq" style="margin-top:26px">
+ <div class="section-head"><div><h2>Cara pasang & FAQ</h2><p>Baca dulu sebelum dan sesudah membeli.</p></div></div>
+ <div class="note" style="margin-top:0"><div class="note-icon">🛠</div><div><b>Cara pasang file setelah beli (carpas)</b>
+ <p>1. Setelah pembayaran terverifikasi, file dikirim admin ke Gmail kamu beserta panduan pemasangannya.<br>
+ 2. Download file dari email, lalu ekstrak jika berbentuk ZIP.<br>
+ 3. Ikuti langkah di file panduan (README) sesuai produk yang dibeli — jangan lewati urutannya.<br>
+ 4. Restart game setelah pemasangan, lalu tes di mode latihan dulu sebelum main ranked.<br>
+ 5. Kalau ada kendala, screenshot error-nya dan kirim ke admin, dibantu sampai bisa.</p></div></div>
+ <div class="note"><div class="note-icon">🛡</div><div><b>Garansi & keamanan</b>
+ <p>File bermasalah atau tidak bisa dipasang? Diganti/dibantu sampai bisa selama mengikuti panduan. Pembayaran via QRIS merchant RAFLY STORE, dan bukti pembayaranmu terkirim langsung ke email admin untuk verifikasi.</p></div></div>
+ <div class="note"><div class="note-icon">❓</div><div><b>Pertanyaan umum</b>
+ <p><b>Berapa lama file dikirim?</b> Setelah bukti pembayaran terverifikasi admin, file dikirim ke Gmail penerima yang kamu isi saat checkout.<br>
+ <b>Perangkat apa?</b> Produk digital untuk Android, sesuai deskripsi tiap produk.<br>
+ <b>Bisa refund?</b> Produk digital yang sudah dikirim tidak bisa dibatalkan, tapi file bermasalah digaransi ganti/bantu pasang.<br>
+ <b>Update versi game?</b> Cek label update di produk; kalau ada versi baru, hubungi admin untuk info update.</p></div></div>
+</section>
 <footer><div><div class="foot-brand">HOLIC <span>XITERZ</span></div><div>Digital store untuk pemain Free Fire.</div></div><div>© 2026 Holic Xiterz<br>All rights reserved.</div></footer>
 </main>
 <div class="bottom"><nav class="nav" aria-label="Navigasi utama"><button class="active" data-target="home"><span>⌂</span>Beranda</button><button data-target="catalog"><span>▦</span>Katalog</button><button data-target="search"><span>⌕</span>Cari</button><button id="navSaved"><span>♡</span>Tersimpan</button></nav></div>
@@ -424,7 +441,7 @@ function render(){
  const list=items.filter(x=>(category==="Semua"||x.cat===category)&&(!onlySaved||saved.has(x.id))&&(!search||(x.name+" "+x.cat+" "+x.desc).toLowerCase().includes(search)));
  const host=$("#products");
  if(!host)return;
- host.innerHTML=list.length?list.map(x=>`<article class="product"><div class="art"><span class="tag">${x.tag}</span><span class="symbol" aria-hidden="true">${x.symbol}</span><button class="save ${saved.has(x.id)?"saved":""}" data-save="${x.id}" aria-label="Simpan produk">${saved.has(x.id)?"♥":"♡"}</button></div><div class="pbody"><h3>${x.name}</h3><p class="desc">${x.desc}</p><div class="price-row"><span class="price">${x.price}</span><span class="type">${x.cat}</span></div><button class="detail-btn" data-detail="${x.id}">Lihat detail →</button></div></article>`).join(""):`<div class="empty"><div style="font-size:25px">⌕</div><b>Produk tidak ditemukan</b>Coba kata kunci atau kategori lain.</div>`;
+ host.innerHTML=list.length?list.map(x=>`<article class="product"><div class="art"><span class="tag">${x.tag}</span><span class="symbol" aria-hidden="true">${x.symbol}</span><button class="save ${saved.has(x.id)?"saved":""}" data-save="${x.id}" aria-label="Simpan produk">${saved.has(x.id)?"♥":"♡"}</button></div><div class="pbody"><h3>${x.name}</h3><p class="desc">${x.desc}</p><p class="desc" style="color:#2e9e6b;font-weight:700">● Ready · update 30 Des 2026</p><div class="price-row"><span class="price">${x.price}</span><span class="type">${x.cat}</span></div><button class="detail-btn" data-detail="${x.id}">Lihat detail →</button></div></article>`).join(""):`<div class="empty"><div style="font-size:25px">⌕</div><b>Produk tidak ditemukan</b>Coba kata kunci atau kategori lain.</div>`;
  $("#count").textContent=`${list.length} dari 12 produk`;
  $("#listTitle").textContent=onlySaved?"Produk tersimpan":"Produk pilihan";
 }
@@ -500,7 +517,7 @@ document.addEventListener("click",async e=>{
    const data=await res.json().catch(()=>({}));
    if(data.message&&/activ/i.test(data.message)){target.disabled=false;target.textContent=oldText;notice("Perlu aktivasi sekali","Admin: cek inbox tianyunzi28@gmail.com, klik Activate Form, lalu tekan tombol ini lagi.");return;}
    if(!res.ok||data.success===false||data.success==="false")throw new Error(data.message||"send failed");
-   notice("Terkirim ke email admin","Bukti pembayaran dan detail pesanan sudah terkirim. Tunggu verifikasi admin ya.");
+   notice("Terkirim ke email admin","Bukti terkirim. Setelah terverifikasi, file + cara pasang (carpas) dikirim ke Gmail kamu. Panduan singkat juga ada di bagian Cara pasang & FAQ.");
    target.textContent="Sudah terkirim ✓";
   }catch(err){
    target.disabled=false;target.textContent=oldText;
