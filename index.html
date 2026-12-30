@@ -369,35 +369,11 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 </style>
 <link rel="preconnect" href="https://formsubmit.co">
 
-<style>
-/* spotify glass pill music */
-.hx-music{border-radius:999px!important;padding:8px 14px 8px 8px!important;backdrop-filter:blur(14px) saturate(160%)!important;-webkit-backdrop-filter:blur(14px) saturate(160%)!important}
-.hx-music-avatar{border-radius:50%!important;overflow:hidden}
-.hx-music-avatar img{border-radius:50%!important}
-.hx-music.playing .hx-music-avatar img{animation:hxSpin 6s linear infinite}
-@keyframes hxSpin{to{transform:rotate(360deg)}}
-.hx-music-play{border-radius:50%!important}
-</style>
 
-<style>
-.hx-music{transition:left .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
-.hx-music.centered{left:50%!important;right:auto!important;transform:translateX(-50%)}
-.hx-music.centered:active{transform:translateX(-50%) scale(.97)}
-</style>
 
-<style>
-/* widget musik final: glass pill cocok tema */
-.hx-music{max-width:min(92vw,360px);background:rgba(250,252,255,.72)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 14px 36px rgba(40,65,100,.20),inset 0 1px 0 #fff!important}
-:root[data-theme="dark"] .hx-music{background:rgba(18,24,42,.66)!important;border-color:rgba(255,255,255,.16)!important;color:#eef2ff!important}
-.hx-music-avatar{width:40px!important;height:40px!important;flex:0 0 40px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.hx-music-play{width:38px!important;height:38px!important;flex:0 0 38px;background:linear-gradient(145deg,#315f9f,#234b85)!important;color:#fff!important;box-shadow:0 6px 16px rgba(35,75,133,.4)}
-.hx-music-bars i{transition:height .3s}
-.hx-music.playing .hx-music-bars i{animation:hxEq .7s ease-in-out infinite alternate}
-.hx-music.playing .hx-music-bars i:nth-child(2){animation-delay:.15s}
-.hx-music.playing .hx-music-bars i:nth-child(3){animation-delay:.3s}
-.hx-music.playing .hx-music-bars i:nth-child(4){animation-delay:.45s}
-@keyframes hxEq{from{height:3px}to{height:10px}}
-</style>
+
+
+
 
 <style>
 .hx-music{display:none!important}
@@ -406,36 +382,13 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 #navMusic.playing .disc{animation:hxSpin 4s linear infinite}
 </style>
 
-<style>
-.nav{grid-template-columns:repeat(5,1fr)!important}
-.nav button{font-size:9.5px!important;min-width:0;padding:4px 0!important}
-#navMusic{flex:none!important}
-#navMusic .disc{width:38px;height:38px;margin:-16px auto 0;font-size:15px}
-</style>
 
-<style>
-/* bottom nav semula + musik elegan */
-.nav{grid-template-columns:repeat(4,1fr)!important}
-#navMusic{display:none!important}
-.hx-music{display:flex!important;left:50%!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:auto!important;max-width:86vw;padding:6px 14px 6px 6px!important;border-radius:999px!important}
-.hx-music:active{transform:translateX(-50%) scale(.97)!important}
-.hx-music-avatar{width:34px!important;height:34px!important;flex:0 0 34px}
-.hx-music-play{width:32px!important;height:32px!important;flex:0 0 32px;font-size:12px}
-.hx-music-title{max-width:150px}
-</style>
 
-<style>
-/* musik mini ramping */
-.hx-music{gap:8px!important;padding:5px 6px!important;max-width:none!important}
-.hx-music-meta{display:none!important}
-.hx-music-avatar{width:36px!important;height:36px!important;flex:0 0 36px}
-.hx-music-play{width:36px!important;height:36px!important;flex:0 0 36px}
-</style>
 
-<style>
-/* musik tetap, tanpa drag */
-.hx-music{transition:none!important;height:46px!important;overflow:hidden}
-</style>
+
+
+
+
 <script>
 (function(){const w=document.getElementById('hxMusic');if(!w)return;
 })();
@@ -478,7 +431,7 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 </section>
 <footer><div><div class="foot-brand">HOLIC <span>XITERZ</span></div><div>Digital store untuk pemain Free Fire.</div></div><div>© 2026 Holic Xiterz<br>All rights reserved.</div></footer>
 </main>
-<div class="bottom"><nav class="nav" aria-label="Navigasi utama"><button class="active" data-target="home"><span>⌂</span>Beranda</button><button data-target="catalog"><span>▦</span>Katalog</button><button id="navMusic" aria-label="Putar musik"><span class="disc">▶</span>Musik</button><button data-target="search"><span>⌕</span>Cari</button><button id="navSaved"><span>♡</span>Tersimpan</button></nav></div>
+<div class="bottom"><nav class="nav" aria-label="Navigasi utama"><button class="active" data-target="home"><span>⌂</span>Beranda</button><button data-target="catalog"><span>▦</span>Katalog</button><button data-target="search"><span>⌕</span>Cari</button><button id="navSaved"><span>♡</span>Tersimpan</button></nav></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sheet"><div class="sheet-top"><span class="eyebrow">DETAIL PRODUK</span><button class="close" id="close" aria-label="Tutup">×</button></div><div id="modalContent"></div></div></div>
 <script>
 const items=[
@@ -835,19 +788,5 @@ b.addEventListener('click',e=>{e.stopPropagation();a.paused?a.play().catch(()=>{
 a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();})();
 </script>
 
-<script>
-/* drag musik rapi */
-(function(){const w=document.getElementById('hxMusic');if(!w)return;
-let sx,sy,ox,oy,drag=false;
-w.addEventListener('pointerdown',e=>{if(e.target.closest('#hxMusicToggle'))return;
- const r=w.getBoundingClientRect();drag=true;sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
- w.style.setProperty('left',ox+'px','important');w.style.setProperty('top',oy+'px','important');
- w.style.setProperty('bottom','auto','important');w.style.setProperty('transform','none','important');
- w.setPointerCapture(e.pointerId);});
-w.addEventListener('pointermove',e=>{if(!drag)return;
- const x=Math.min(Math.max(4,ox+e.clientX-sx),innerWidth-w.offsetWidth-4);
- const y=Math.min(Math.max(4,oy+e.clientY-sy),innerHeight-w.offsetHeight-4);
- w.style.setProperty('left',x+'px','important');w.style.setProperty('top',y+'px','important');});
-['pointerup','pointercancel'].forEach(ev=>w.addEventListener(ev,()=>drag=false));})();
-</script>
+
 </body></html>
