@@ -393,6 +393,10 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 (function(){const w=document.getElementById('hxMusic');if(!w)return;
 })();
 </script>
+
+<style>
+.hx-music{resize:both;overflow:hidden;min-width:150px;max-width:92vw;min-height:56px}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo" style="background:none;box-shadow:none;overflow:hidden;padding:0"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Logo Holic Xiterz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:13px"></span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">◐</button></div></div></header>
@@ -787,6 +791,8 @@ const sync=()=>{b.classList.toggle('playing',!a.paused);d.textContent=a.paused?'
 b.addEventListener('click',e=>{e.stopPropagation();a.paused?a.play().catch(()=>{}):a.pause()});
 a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();})();
 </script>
+
+
 
 
 </body></html>
