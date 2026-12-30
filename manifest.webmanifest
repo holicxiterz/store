@@ -4,8 +4,8 @@
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
- "background_color": "#edf1f8",
- "theme_color": "#2458a8",
+ "background_color": "#1b2a52",
+ "theme_color": "#1b2a52",
  "icons": [
   {
    "src": "https://holic-xiterz.pages.dev/icon-192.png",
