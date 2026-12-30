@@ -531,9 +531,21 @@ document.addEventListener("click",async e=>{
   const txt=orderText(Number(target.dataset.sendOrder));if(!txt)return;
   const proof=$("#paymentProof");
   if(!proof?.files?.[0]){notice("Bukti belum dipilih","Pilih screenshot bukti pembayaran dulu.");proof?.focus();return;}
-  const file=proof.files[0];
-  if(file.size>10*1024*1024){notice("File terlalu besar","Screenshot bukti maksimal 10 MB.");return;}
-  target.disabled=true;const oldText=target.textContent;target.textContent="Mengirim ke email admin…";
+  let file=proof.files[0];
+  if(!file.type.startsWith("image/")){notice("Bukan foto bukti","Lampiran harus foto/screenshot bukti pembayaran.");return;}
+  if(file.size>15*1024*1024){notice("File terlalu besar","Screenshot bukti maksimal 15 MB.");return;}
+  target.disabled=true;const oldText=target.textContent;target.textContent="Memeriksa bukti pembayaran…";
+  try{
+   if(!window.Tesseract){await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});}
+   const url=URL.createObjectURL(file);
+   const {data}=await Tesseract.recognize(url,"ind+eng");
+   URL.revokeObjectURL(url);
+   const t=(data.text||"").toLowerCase();
+   const kw=["qris","berhasil","pembayaran","transfer","rafly","rp","nominal","transaksi","sukses","paid","payment"];
+   const hits=kw.filter(k=>t.includes(k)).length;
+   if(hits<2){target.disabled=false;target.textContent=oldText;notice("Foto ditolak","Foto ini tidak terbaca sebagai bukti pembayaran. Upload screenshot bukti QRIS/transfer yang jelas (ada tulisan berhasil, nominal, dan merchant).");return;}
+  }catch(_){/* OCR gagal: lanjut, admin verifikasi manual */}
+  target.textContent="Mengirim ke email admin…";
   try{
    const fd=new FormData();
    fd.append("_subject","Pesanan Holic Xiterz - bukti pembayaran");
