@@ -500,6 +500,8 @@ function openCheckout(id){
  <p class="pay-instruction"><b>2. Isi data pesanan</b></p>
  <label>Nama pembeli<input id="buyerName" autocomplete="name" placeholder="Nama lengkap" maxlength="80"></label>
  <label>Gmail penerima produk<input id="buyerEmail" type="email" autocomplete="email" placeholder="nama@gmail.com" maxlength="120"></label>
+ <label>Ulangi Gmail (harus sama)<input id="buyerEmail2" type="email" autocomplete="off" placeholder="nama@gmail.com" maxlength="120"></label>
+ <label>Nomor WA aktif<input id="buyerWa" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="16"></label>
  <label>Bukti pembayaran (siapkan untuk admin)<input id="paymentProof" type="file" accept="image/*,.pdf"></label>
  <p class="proof-hint" id="proofHint">Bukti pembayaran belum dipilih. Screenshot bukti akan terkirim langsung ke email admin.</p>
  <button class="copyorder" type="button" data-send-order="${x.id}">Kirim bukti & pesanan ke email admin</button>
@@ -523,10 +525,12 @@ async function copyInSite(value,title,message){
  }
 }
 function orderText(id){
- const x=items.find(v=>v.id===id),name=$("#buyerName")?.value.trim()||"",email=$("#buyerEmail")?.value.trim()||"";
+ const x=items.find(v=>v.id===id),name=$("#buyerName")?.value.trim()||"",email=$("#buyerEmail")?.value.trim()||"",email2=$("#buyerEmail2")?.value.trim()||"",wa=($("#buyerWa")?.value||"").replace(/[^0-9+]/g,"");
  if(!name){notice("Nama belum diisi","Masukkan nama pembeli.");$("#buyerName")?.focus();return null;}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice("Email belum valid","Masukkan alamat email yang benar.");$("#buyerEmail")?.focus();return null;}
- return `PESANAN HOLIC XITERZ\nProduk: ${x.name}\nTotal: ${rupiah(amountOf(x))}\nNama pembeli: ${name}\nEmail penerima: ${email}\nMetode: QRIS\nMerchant QRIS: RAFLY STORE, Minuman\nStatus: Menunggu verifikasi admin\n\nLampirkan bukti pembayaran saat mengirim detail ini kepada admin.`;
+ if(email.toLowerCase()!==email2.toLowerCase()){notice("Email tidak sama","Gmail dan ulangan Gmail harus sama persis.");$("#buyerEmail2")?.focus();return null;}
+ if(wa.replace(/\D/g,"").length<9){notice("Nomor WA belum valid","Masukkan nomor WA aktif buat cadangan kontak.");$("#buyerWa")?.focus();return null;}
+ return `PESANAN HOLIC XITERZ\nProduk: ${x.name}\nTotal: ${rupiah(amountOf(x))}\nNama pembeli: ${name}\nEmail penerima: ${email}\nNomor WA pembeli: ${wa}\nMetode: QRIS\nMerchant QRIS: RAFLY STORE, Minuman\nStatus: Menunggu verifikasi admin\n\nLampirkan bukti pembayaran saat mengirim detail ini kepada admin.`;
 }
 document.addEventListener("click",async e=>{
  const target=e.target.closest("button");if(!target)return;
