@@ -384,6 +384,20 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 .hx-music.centered{left:50%!important;right:auto!important;transform:translateX(-50%)}
 .hx-music.centered:active{transform:translateX(-50%) scale(.97)}
 </style>
+
+<style>
+/* widget musik final: glass pill cocok tema */
+.hx-music{max-width:min(92vw,360px);background:rgba(250,252,255,.72)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 14px 36px rgba(40,65,100,.20),inset 0 1px 0 #fff!important}
+:root[data-theme="dark"] .hx-music{background:rgba(18,24,42,.66)!important;border-color:rgba(255,255,255,.16)!important;color:#eef2ff!important}
+.hx-music-avatar{width:40px!important;height:40px!important;flex:0 0 40px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hx-music-play{width:38px!important;height:38px!important;flex:0 0 38px;background:linear-gradient(145deg,#315f9f,#234b85)!important;color:#fff!important;box-shadow:0 6px 16px rgba(35,75,133,.4)}
+.hx-music-bars i{transition:height .3s}
+.hx-music.playing .hx-music-bars i{animation:hxEq .7s ease-in-out infinite alternate}
+.hx-music.playing .hx-music-bars i:nth-child(2){animation-delay:.15s}
+.hx-music.playing .hx-music-bars i:nth-child(3){animation-delay:.3s}
+.hx-music.playing .hx-music-bars i:nth-child(4){animation-delay:.45s}
+@keyframes hxEq{from{height:3px}to{height:10px}}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo" style="background:none;box-shadow:none;overflow:hidden;padding:0"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Logo Holic Xiterz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:13px"></span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">◐</button></div></div></header>
