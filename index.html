@@ -315,6 +315,23 @@ html[data-theme="light"] .hx-music{background:rgba(250,252,255,.76);color:#18223
 .hx-music-meta{flex:1;pointer-events:none}
 @media(max-width:480px){.hx-music{width:min(250px,calc(100vw - 20px))}.hx-music-avatar{width:40px;height:40px;flex-basis:40px}}
 </style>
+<style>
+html[data-theme="light"]{--bg:#f4f4f5!important;--surface:rgba(255,255,255,.75)!important;--surface2:rgba(255,255,255,.9)!important;--line:rgba(0,0,0,.12)!important;--text:#111!important;--muted:#666!important;--blue:#111!important;--blue2:#111!important}
+html[data-theme="light"] body{background:#f4f4f5!important;color:#111!important}
+html[data-theme="light"] header,html[data-theme="light"] .bottom{background:rgba(255,255,255,.78)!important}
+html[data-theme="light"] .brand{color:#111!important}
+html[data-theme="light"] .logo{background:#111!important;color:#fff!important}
+html[data-theme="light"] .icon-btn{background:#fff!important;color:#111!important}
+html[data-theme="light"] .hero{background:linear-gradient(135deg,#fff,#e7e7e7)!important;color:#111!important}
+html[data-theme="light"] .hero h1,html[data-theme="light"] .hero p,html[data-theme="light"] .eyebrow{color:#111!important;text-shadow:none!important}
+html[data-theme="light"] .primary{background:#111!important;color:#fff!important}
+html[data-theme="light"] .secondary{background:transparent!important;color:#111!important}html[data-theme="light"] .product,html[data-theme="light"] .stat,html[data-theme="light"] .note,html[data-theme="light"] .search,html[data-theme="light"] .filter,html[data-theme="light"] .cat,html[data-theme="light"] .paybox,html[data-theme="light"] .sheet{background:rgba(255,255,255,.88)!important;color:#111!important;border-color:rgba(0,0,0,.12)!important}
+html[data-theme="light"] .cat.active{background:#111!important;color:#fff!important}
+html[data-theme="light"] .art{background:linear-gradient(145deg,#ececec,#fff)!important}
+html[data-theme="light"] .detail-btn,html[data-theme="light"] .type{background:#eee!important;color:#111!important}
+html[data-theme="light"] .hx-music{background:rgba(255,255,255,.85)!important;color:#111!important}
+html[data-theme="light"] input{color:#111!important}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo">HX</span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">☼</button></div></div></header>
@@ -586,37 +603,4 @@ render();
 <script>
 var a=document.getElementById('hxMusicAudio');
 a.src='lagu.mp4';a.loop=true;a.load();
-</script><style>
-:root{--bg:#050507;--surface:rgba(255,255,255,.07);--surface2:rgba(255,255,255,.12);--line:rgba(255,255,255,.14);--text:#f5f5f7;--muted:#a1a1a6;--blue:#ffffff;--blue2:#e8e8ed;--shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);--glass:blur(30px) saturate(180%)}
-:root[data-theme="light"]{--bg:#f5f5f7;--surface:rgba(255,255,255,.55);--surface2:rgba(255,255,255,.78);--line:rgba(0,0,0,.08);--text:#1d1d1f;--muted:#6e6e73;--blue:#1d1d1f;--blue2:#000000;--shadow:0 18px 45px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9)}
-body{background:radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.09),transparent 40%),radial-gradient(ellipse at 90% 30%,rgba(255,255,255,.05),transparent 35%),var(--bg)}
-:root[data-theme="light"] body{background:radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.9),transparent 45%),radial-gradient(ellipse at 90% 30%,rgba(220,220,228,.5),transparent 40%),var(--bg)}
-header,.bottom,.product,.stat,.search,.filter,.cat,.note,.sheet,.paybox,.icon-btn{backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%)}
-:root[data-theme="light"] .hero{background:rgba(255,255,255,.6);color:#1d1d1f;border-color:rgba(0,0,0,.07)}
-:root[data-theme="light"] .hero h1,:root[data-theme="light"] .hero p,:root[data-theme="light"] .eyebrow{color:#1d1d1f;text-shadow:none}
-.cat.active{background:#f5f5f7;color:#000;border-color:transparent}
-:root[data-theme="light"] .cat.active{background:#1d1d1f;color:#fff}
-.primary{background:#f5f5f7;color:#000}
-:root[data-theme="light"] .primary{background:#1d1d1f;color:#fff}
-.logo{background:linear-gradient(145deg,#3a3a3c,#1c1c1e);color:#fff}
-:root[data-theme="light"] .logo{background:linear-gradient(145deg,#48484a,#1d1d1f);color:#fff}
-</style><style>
-:root[data-theme="light"]{--bg:#f5f5f7!important;--surface:rgba(255,255,255,.6)!important;--surface2:rgba(255,255,255,.85)!important;--line:rgba(0,0,0,.08)!important;--text:#1d1d1f!important;--muted:#6e6e73!important;--blue:#1d1d1f!important;--blue2:#000!important}
-:root[data-theme="light"] body{background:#f5f5f7!important;color:#1d1d1f!important}
-:root[data-theme="light"] header,:root[data-theme="light"] .bottom{background:rgba(245,245,247,.7)!important}
-:root[data-theme="light"] .product,:root[data-theme="light"] .stat,:root[data-theme="light"] .search,:root[data-theme="light"] .filter,:root[data-theme="light"] .note,:root[data-theme="light"] .hero{background:rgba(255,255,255,.65)!important;color:#1d1d1f!important;border-color:rgba(0,0,0,.07)!important}
-:root[data-theme="light"] .hero h1,:root[data-theme="light"] .hero p,:root[data-theme="light"] .desc,:root[data-theme="light"] .product h3{color:#1d1d1f!important;text-shadow:none!important}
-</style><style>
-html[data-theme="light"],body[data-theme="light"],body.light,.light{--bg:#f5f5f7!important;--surface:rgba(255,255,255,.65)!important;--surface2:rgba(255,255,255,.88)!important;--line:rgba(0,0,0,.08)!important;--text:#1d1d1f!important;--muted:#6e6e73!important;--blue:#1d1d1f!important;--blue2:#000!important;background:#f5f5f7!important;color:#1d1d1f!important}
-[data-theme="light"] body,body.light{background:#f5f5f7!important;color:#1d1d1f!important}
-[data-theme="light"] header,[data-theme="light"] .bottom,body.light header,body.light .bottom{background:rgba(245,245,247,.72)!important}
-[data-theme="light"] .product,[data-theme="light"] .stat,[data-theme="light"] .search,[data-theme="light"] .filter,[data-theme="light"] .note,[data-theme="light"] .hero,body.light .product,body.light .stat,body.light .hero{background:rgba(255,255,255,.68)!important;color:#1d1d1f!important;border-color:rgba(0,0,0,.07)!important}
-[data-theme="light"] .hero h1,[data-theme="light"] .hero p,[data-theme="light"] .desc,[data-theme="light"] h3,body.light .hero h1,body.light .hero p,body.light .desc{color:#1d1d1f!important;text-shadow:none!important}
-</style><style>
-html[data-theme="light"]{--bg:#f5f5f7!important;--surface:rgba(255,255,255,.6)!important;--surface2:rgba(255,255,255,.88)!important;--line:rgba(0,0,0,.08)!important;--text:#1d1d1f!important;--muted:#6e6e73!important;--blue:#1d1d1f!important;--blue2:#000!important}
-html[data-theme="light"] body{background:#f5f5f7!important;color:#1d1d1f!important}
-html[data-theme="light"] header,html[data-theme="light"] .bottom{background:rgba(245,245,247,.72)!important;backdrop-filter:blur(30px) saturate(180%)!important}
-html[data-theme="light"] .product,html[data-theme="light"] .stat,html[data-theme="light"] .search,html[data-theme="light"] .filter,html[data-theme="light"] .note,html[data-theme="light"] .hero{background:rgba(255,255,255,.68)!important;color:#1d1d1f!important;border-color:rgba(0,0,0,.07)!important;backdrop-filter:blur(30px) saturate(180%)!important}
-html[data-theme="light"] .hero h1,html[data-theme="light"] .hero p,html[data-theme="light"] .desc,html[data-theme="light"] h3{color:#1d1d1f!important;text-shadow:none!important}
-html[data-theme="dark"] body{background:#050507!important}
-</style></body></html>
+</script></body></html>
