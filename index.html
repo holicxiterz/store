@@ -378,6 +378,12 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 @keyframes hxSpin{to{transform:rotate(360deg)}}
 .hx-music-play{border-radius:50%!important}
 </style>
+
+<style>
+.hx-music{transition:left .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+.hx-music.centered{left:50%!important;right:auto!important;transform:translateX(-50%)}
+.hx-music.centered:active{transform:translateX(-50%) scale(.97)}
+</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="#home" aria-label="Holic Xiterz beranda"><span class="logo" style="background:none;box-shadow:none;overflow:hidden;padding:0"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Logo Holic Xiterz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:13px"></span><span>HOLIC <span>XITERZ</span></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti mode tema">◐</button></div></div></header>
@@ -754,5 +760,14 @@ window.addEventListener('appinstalled',()=>document.getElementById('hxInstall')?
 (function(){const w=document.getElementById('hxMusic'),a=document.getElementById('hxMusicAudio');
 if(!w||!a)return;const sync=()=>w.classList.toggle('playing',!a.paused);
 a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();})();
+</script>
+
+<script>
+(function(){const w=document.getElementById('hxMusic'),cat=document.getElementById('catalog');
+if(!w||!cat)return;let dragged=false;
+w.addEventListener('pointerdown',()=>{dragged=true;w.classList.remove('centered')});
+const check=()=>{if(dragged)return;const r=cat.getBoundingClientRect();
+ w.classList.toggle('centered',r.top<innerHeight*0.6&&r.bottom>innerHeight*0.4)};
+addEventListener('scroll',check,{passive:true});check();})();
 </script>
 </body></html>
