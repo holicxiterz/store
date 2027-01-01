@@ -904,4 +904,16 @@ card.querySelector('.art')?.appendChild(r);});};
 new MutationObserver(label).observe(document.body,{childList:true,subtree:true});label();
 })();
 </script>
+
+<script>
+/* total terjual asli dari pesanan email */
+(function(){const sold={'AIMLOCK HEAD ANDRO 56%':2,'AIMLOCK HEAD ANDRO 45%':1,'AIMLOCK HEAD ANDRO 75%':1,'AIMLOCK HEAD ANDRO 95%':1};
+const add=()=>{document.querySelectorAll('.product').forEach(card=>{
+const name=card.querySelector('h3')?.textContent||'';
+if(!sold[name]||card.querySelector('.hx-sold'))return;
+const p=document.createElement('p');p.className='hx-sold';p.textContent=`🛒 ${sold[name]} terjual`;
+p.style.cssText='font-size:10px;color:var(--muted);margin:0 0 8px;font-weight:700';
+card.querySelector('.price-row')?.before(p);});};
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();})();
+</script>
 </body></html>
