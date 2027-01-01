@@ -419,7 +419,7 @@ transform:translate(-120%,-120%);animation:hxShine 3.2s ease-in-out infinite!imp
 .product .symbol{display:inline-block;animation:hxGlow 2.4s ease-in-out infinite!important,hxPop 3s ease-in-out infinite!important}
 @keyframes hxPop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 </style>
-</head>
+<style>/* super smooth v2 */.product,.product .art,.hx-shine{will-change:transform;transform:translateZ(0)}.products{contain:layout paint}</style></head>
 <body>
 <div id="hxSplash"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Holic Xiterz"><b>HOLIC XITERZ</b></div>
 <script>setTimeout(()=>document.getElementById('hxSplash')?.remove(),1600)</script>
@@ -891,22 +891,11 @@ tick();setInterval(tick,1000);}
 const label=()=>{document.querySelectorAll('.product').forEach(card=>{
 const name=card.querySelector('h3')?.textContent||'';
 if(card.querySelector('.hx-badge'))return;
-let t=null;if(name.includes('100%'))t='⭐ BEST SELLER';
-else if(name.includes('DRAG HS'))t='🔥 REKOMENDASI FT/ISIAN';
+let t=null;if(name==='AIMLOCK HEAD ANDRO 95%'||name==='DRAG HS TURBO DBTAP ANDRO 60%'||name==='DRAG HS TURBO DBTAP ANDRO 70%'||name==='DRAG HS TURBO DBTAP ANDRO 80%')t='⭐ BEST SELLER';
 if(!t)return;const b=document.createElement('span');b.className='hx-badge';b.textContent=t;
 b.style.cssText='position:absolute;left:9px;bottom:9px;z-index:4;padding:4px 8px;border-radius:7px;background:linear-gradient(135deg,#f5b301,#ff7a00);color:#fff;font-size:9px;font-weight:800;box-shadow:0 4px 12px rgba(255,122,0,.45)';
 card.querySelector('.art')?.appendChild(b);});};
 new MutationObserver(label).observe(document.body,{childList:true,subtree:true});label();
-/* partikel bintang */
-if(!document.getElementById('hxStars')){
-const wrap=document.createElement('div');wrap.id='hxStars';
-wrap.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden';
-document.body.appendChild(wrap);
-for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent='✦';
-s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${8+Math.random()*10}px;color:#7fb2ff;opacity:.5`;
-wrap.appendChild(s);
-s.animate([{transform:'translateY(0)',opacity:.15},{transform:'translateY(-46px)',opacity:.75,offset:.5},{transform:'translateY(-92px)',opacity:.15}],
-{duration:4200+Math.random()*3600,iterations:Infinity,delay:Math.random()*3000,easing:'ease-in-out'});}}
 })();
 </script>
 </body></html>
