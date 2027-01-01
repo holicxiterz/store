@@ -891,7 +891,7 @@ tick();setInterval(tick,1000);}
 const label=()=>{document.querySelectorAll('.product').forEach(card=>{
 const name=card.querySelector('h3')?.textContent||'';
 if(card.querySelector('.hx-badge'))return;
-let t=null;if(name==='AIMLOCK HEAD ANDRO 95%'||name==='DRAG HS TURBO DBTAP ANDRO 50%'||name==='DRAG HS TURBO DBTAP ANDRO 60%'||name==='DRAG HS TURBO DBTAP ANDRO 70%'||name==='DRAG HS TURBO DBTAP ANDRO 80%')t='⭐ BEST SELLER';
+let t=null;if(name==='AIMLOCK HEAD ANDRO 56%'||name==='DRAG HS TURBO DBTAP ANDRO 50%'||name==='DRAG HS TURBO DBTAP ANDRO 60%'||name==='DRAG HS TURBO DBTAP ANDRO 70%'||name==='DRAG HS TURBO DBTAP ANDRO 80%')t='⭐ BEST SELLER';
 if(!t)return;const b=document.createElement('span');b.className='hx-badge';b.textContent=t;
 b.style.cssText='position:absolute;left:9px;bottom:9px;z-index:4;padding:4px 8px;border-radius:7px;background:linear-gradient(135deg,#f5b301,#ff7a00);color:#fff;font-size:9px;font-weight:800;box-shadow:0 4px 12px rgba(255,122,0,.45)';
 card.querySelector('.art')?.appendChild(b);});
