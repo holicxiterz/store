@@ -565,10 +565,18 @@ document.addEventListener("click",async e=>{
   if(!file.type.startsWith("image/")){notice("Bukan foto bukti","Lampiran harus foto/screenshot bukti pembayaran.");return;}
   if(file.size>15*1024*1024){notice("File terlalu besar","Screenshot bukti maksimal 15 MB.");return;}
   target.disabled=true;const oldText=target.textContent;target.textContent="Memeriksa bukti pembayaran…";
+  try{ /* kompres foto biar OCR + kirim cepat */
+   const bmp=await createImageBitmap(file).catch(()=>null);
+   if(bmp){const sc=Math.min(1,900/Math.max(bmp.width,bmp.height));
+   const cv=document.createElement("canvas");cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);
+   cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+   const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.82));
+   if(blob&&blob.size<file.size)file=new File([blob],"bukti-pembayaran.jpg",{type:"image/jpeg"});}
+  }catch(_){}
   try{
    if(!window.Tesseract){await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});}
    const url=URL.createObjectURL(file);
-   const {data}=await Tesseract.recognize(url,"ind+eng");
+   const {data}=await Promise.race([Tesseract.recognize(url,"eng"),new Promise((_,no)=>setTimeout(()=>no(new Error("ocr timeout")),10000))]);
    URL.revokeObjectURL(url);
    const t=(data.text||"").toLowerCase();
    const kw=["qris","berhasil","pembayaran","transfer","rafly","rp","nominal","transaksi","sukses","paid","payment"];
@@ -918,4 +926,4 @@ p.style.cssText='font-size:10px;color:var(--muted);margin:0 0 8px;font-weight:70
 card.querySelector('.price-row')?.before(p);});};
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();})();
 </script>
-</body></html>
+<script>/* preload ocr */addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";document.head.appendChild(s)},2500));</script></body></html>
