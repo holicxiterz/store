@@ -406,17 +406,17 @@ header,.bottom{backdrop-filter:blur(7px) saturate(155%)!important;-webkit-backdr
 /* efek mengkilat produk */
 .product .art::after{content:"";position:absolute;inset:0;pointer-events:none;
 background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,rgba(255,255,255,.08) 55%,transparent 70%);
-transform:translateX(-120%);animation:hxShine 3.2s ease-in-out infinite}
+transform:translateX(-120%);animation:hxShine 3.2s ease-in-out infinite!important}
 @keyframes hxShine{0%{transform:translateX(-120%)}55%{transform:translateX(120%)}100%{transform:translateX(120%)}}
-.product .symbol{animation:hxGlow 2.4s ease-in-out infinite}
+.product .symbol{animation:hxGlow 2.4s ease-in-out infinite!important}
 @keyframes hxGlow{0%,100%{filter:drop-shadow(0 5px 12px #68aaff88)}50%{filter:drop-shadow(0 5px 20px #9ccaffee)}}
 </style>
 
 <style>
 /* efek mengembang produk */
-.product{animation:hxBreathe 3s ease-in-out infinite}
+.product{animation:hxBreathe 3s ease-in-out infinite!important}
 @keyframes hxBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-.product .symbol{display:inline-block;animation:hxGlow 2.4s ease-in-out infinite,hxPop 3s ease-in-out infinite}
+.product .symbol{display:inline-block;animation:hxGlow 2.4s ease-in-out infinite!important,hxPop 3s ease-in-out infinite!important}
 @keyframes hxPop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 </style>
 </head>
