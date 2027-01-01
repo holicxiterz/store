@@ -411,6 +411,14 @@ transform:translateX(-120%);animation:hxShine 3.2s ease-in-out infinite}
 .product .symbol{animation:hxGlow 2.4s ease-in-out infinite}
 @keyframes hxGlow{0%,100%{filter:drop-shadow(0 5px 12px #68aaff88)}50%{filter:drop-shadow(0 5px 20px #9ccaffee)}}
 </style>
+
+<style>
+/* efek mengembang produk */
+.product{animation:hxBreathe 3s ease-in-out infinite}
+@keyframes hxBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.product .symbol{display:inline-block;animation:hxGlow 2.4s ease-in-out infinite,hxPop 3s ease-in-out infinite}
+@keyframes hxPop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+</style>
 </head>
 <body>
 <div id="hxSplash"><img src="https://holic-xiterz.pages.dev/icon-192.png" alt="Holic Xiterz"><b>HOLIC XITERZ</b></div>
