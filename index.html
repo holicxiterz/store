@@ -872,4 +872,41 @@ d.animate([{transform:'translate(-70%,-70%)'},{transform:'translate(70%,70%)',of
 {duration:3200,iterations:Infinity,easing:'ease-in-out'});});};
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();})();
 </script>
+
+<script>
+/* fitur keren: countdown, best seller, partikel */
+(function(){
+/* hitung mundur promo sampai 5 Jan 2027 23.59 WIB */
+const banner=[...document.querySelectorAll('div')].find(d=>d.textContent.includes('PROMO AWAL TAHUN'));
+if(banner&&!document.getElementById('hxCount')){
+const c=document.createElement('div');c.id='hxCount';
+c.style.cssText='margin-top:8px;font-size:13px;font-weight:800;background:rgba(0,0,0,.25);border-radius:10px;padding:6px 10px;display:inline-block';
+banner.appendChild(document.createElement('br'));banner.appendChild(c);
+const end=new Date('2027-01-05T23:59:59+07:00').getTime();
+const tick=()=>{let s=Math.max(0,Math.floor((end-Date.now())/1000));
+const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+c.textContent=`⏰ Berakhir dalam ${d} hari ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`;};
+tick();setInterval(tick,1000);}
+/* label best seller + rekomendasi */
+const label=()=>{document.querySelectorAll('.product').forEach(card=>{
+const name=card.querySelector('h3')?.textContent||'';
+if(card.querySelector('.hx-badge'))return;
+let t=null;if(name.includes('100%'))t='⭐ BEST SELLER';
+else if(name.includes('DRAG HS'))t='🔥 REKOMENDASI FT/ISIAN';
+if(!t)return;const b=document.createElement('span');b.className='hx-badge';b.textContent=t;
+b.style.cssText='position:absolute;left:9px;bottom:9px;z-index:4;padding:4px 8px;border-radius:7px;background:linear-gradient(135deg,#f5b301,#ff7a00);color:#fff;font-size:9px;font-weight:800;box-shadow:0 4px 12px rgba(255,122,0,.45)';
+card.querySelector('.art')?.appendChild(b);});};
+new MutationObserver(label).observe(document.body,{childList:true,subtree:true});label();
+/* partikel bintang */
+if(!document.getElementById('hxStars')){
+const wrap=document.createElement('div');wrap.id='hxStars';
+wrap.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden';
+document.body.appendChild(wrap);
+for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent='✦';
+s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${8+Math.random()*10}px;color:#7fb2ff;opacity:.5`;
+wrap.appendChild(s);
+s.animate([{transform:'translateY(0)',opacity:.15},{transform:'translateY(-46px)',opacity:.75,offset:.5},{transform:'translateY(-92px)',opacity:.15}],
+{duration:4200+Math.random()*3600,iterations:Infinity,delay:Math.random()*3000,easing:'ease-in-out'});}}
+})();
+</script>
 </body></html>
