@@ -861,4 +861,15 @@ else if(b.dataset?.checkout||b.dataset?.detail)chime([783.99,1046.5]);
 else if(b.closest('.nav'))chime([659.25,987.77]);
 else chime([587.33]);},true);})();
 </script>
+
+<script>
+/* kilatan diagonal JS */
+(function(){const add=()=>{document.querySelectorAll('.product .art').forEach(a=>{
+if(a.querySelector('.hx-shine'))return;const d=document.createElement('div');d.className='hx-shine';
+d.style.cssText='position:absolute;inset:-40%;pointer-events:none;z-index:3;background:linear-gradient(135deg,transparent 35%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.15) 58%,transparent 72%)';
+a.appendChild(d);
+d.animate([{transform:'translate(-70%,-70%)'},{transform:'translate(70%,70%)',offset:.55},{transform:'translate(70%,70%)'}],
+{duration:3200,iterations:Infinity,easing:'ease-in-out'});});};
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();})();
+</script>
 </body></html>
