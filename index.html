@@ -915,15 +915,5 @@ new MutationObserver(label).observe(document.body,{childList:true,subtree:true})
 
 
 
-<script>
-/* total terjual dari RATNA */
-(function(){const sold={'AIMLOCK HEAD ANDRO 45%':17,'AIMLOCK HEAD ANDRO 56%':46,'AIMLOCK HEAD ANDRO 75%':13,'AIMLOCK HEAD ANDRO 85%':3,'AIMLOCK HEAD ANDRO 95%':5,'AIMLOCK HEAD ANDRO 100%':5,'DRAG HS TURBO DBTAP ANDRO 50%':28,'DRAG HS TURBO DBTAP ANDRO 60%':23,'DRAG HS TURBO DBTAP ANDRO 70%':20,'DRAG HS TURBO DBTAP ANDRO 80%':17,'DRAG HS TURBO DBTAP ANDRO 90%':8,'DRAG HS TURBO DBTAP ANDRO 100%':4};
-const add=()=>{document.querySelectorAll('.product').forEach(card=>{
-const name=card.querySelector('h3')?.textContent||'';
-if(!sold[name]||card.querySelector('.hx-sold'))return;
-const p=document.createElement('p');p.className='hx-sold';p.textContent=`🛒 ${sold[name]} terjual`;
-p.style.cssText='font-size:10px;color:var(--muted);margin:0 0 8px;font-weight:700';
-card.querySelector('.price-row')?.before(p);});};
-new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();})();
-</script>
+
 <script>/* preload ocr */addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";document.head.appendChild(s)},2500));</script></body></html>
